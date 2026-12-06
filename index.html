@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VOLTGO: plataforma inteligente de intercambio rápido de baterías para motos eléctricas y gestión de gabinetes en comercios aliados.">
+  <title>VOLTGO – Intercambio de Baterías para Motos Eléctricas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <!-- Sprite SVG lineal (24x24, trazo 2px, sin emojis) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </symbol>
+      <symbol id="icon-battery-low" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="16" height="10" rx="2" ry="2"></rect>
+        <line x1="22" y1="11" x2="22" y2="13"></line>
+        <line x1="6" y1="10" x2="6" y2="14"></line>
+      </symbol>
+      <symbol id="icon-battery-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="16" height="10" rx="2" ry="2"></rect>
+        <line x1="22" y1="11" x2="22" y2="13"></line>
+        <line x1="6" y1="10" x2="6" y2="14"></line>
+        <line x1="10" y1="10" x2="10" y2="14"></line>
+        <line x1="14" y1="10" x2="14" y2="14"></line>
+      </symbol>
+      <symbol id="icon-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </symbol>
+      <symbol id="icon-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+        <line x1="14" y1="14" x2="14" y2="17"></line>
+        <line x1="18" y1="14" x2="21" y2="14"></line>
+        <line x1="14" y1="21" x2="21" y2="21"></line>
+        <line x1="21" y1="17" x2="21" y2="21"></line>
+      </symbol>
+      <symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </symbol>
+      <symbol id="icon-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </symbol>
+      <symbol id="icon-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1 4 1 10 7 10"></polyline>
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        <polyline points="12 7 12 12 15 14"></polyline>
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </symbol>
+      <symbol id="icon-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </symbol>
+      <symbol id="icon-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+        <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+        <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+      </symbol>
+      <symbol id="icon-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+      </symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path>
+        <path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"></path>
+        <circle cx="16.5" cy="14" r="1.5"></circle>
+      </symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#inicio" class="brand-link" id="brand-home-link" aria-label="VOLTGO, volver al inicio">
+          <img src="./img/logo-voltgo.svg" alt="" width="36" height="36" class="brand-logo">
+          <span class="brand-text">
+            <span class="brand-name">VOLTGO</span>
+            <span class="brand-tag" id="header-role-subtitle">App Móvil · Conductor</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Navegación principal" id="desktop-nav">
+        <!-- Renderizado dinámicamente según portal activo (IA Móvil Conductor o IA Web Comercio) -->
+      </nav>
+
+      <div class="portal-switch" role="group" aria-label="Seleccionar vista de usuario">
+        <button type="button" class="switch-btn is-active" data-portal-switch="conductor" aria-pressed="true">
+          Conductor
+        </button>
+        <button type="button" class="switch-btn" data-portal-switch="comercio" aria-pressed="false">
+          Comercio
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" tabindex="-1">
+    <div id="live-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="container">
+      <!-- =========================================================
+           PORTAL 1: CONDUCTOR (IA MÓVIL – FLUJO PRINCIPAL)
+           ========================================================= -->
+      <div id="portal-conductor" class="portal-container">
+
+        <!-- PANTALLA 1: INICIO / AUTONOMÍA -->
+        <section id="view-inicio" class="app-view is-active" aria-labelledby="heading-inicio">
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">App Móvil · Conductor</p>
+              <h1 id="heading-inicio" class="view-title">Inicio / Autonomía</h1>
+            </div>
+            <span class="status-pill status-pill--neutral" id="driver-moto-pill">Moto VG-4092</span>
+          </div>
+
+          <!-- Alerta dinámica de batería baja u óptima -->
+          <div id="battery-alert-banner" class="alert-banner alert-banner--warning" role="alert">
+            <!-- Renderizado por app.js -->
+          </div>
+
+          <!-- Banner dinámico si existe una reserva activa -->
+          <div id="active-reservation-strip" class="reservation-strip" hidden>
+            <!-- Renderizado por app.js -->
+          </div>
+
+          <div class="grid-two-col">
+            <!-- Tarjeta principal: Nivel de batería actual -->
+            <article class="card card--elevated battery-card" aria-labelledby="battery-card-title">
+              <div class="card-head">
+                <h2 id="battery-card-title" class="card-title">Nivel de batería actual</h2>
+                <span class="badge" id="battery-status-badge">Batería baja</span>
+              </div>
+
+              <div class="battery-metric-row">
+                <div class="battery-percent-wrap">
+                  <svg class="icon icon--xl" id="battery-hero-icon" aria-hidden="true"><use href="#icon-battery-low"></use></svg>
+                  <p class="metric-giant" id="battery-percent-value">16 %</p>
+                </div>
+                <div class="battery-range">
+                  <p class="range-label">Autonomía estimada</p>
+                  <p class="range-value" id="battery-autonomy-value">9 km restantes</p>
+                </div>
+              </div>
+
+              <div class="progress-track" role="progressbar" id="battery-progressbar" aria-label="Nivel de carga de batería" aria-valuemin="0" aria-valuemax="100" aria-valuenow="16">
+                <div class="progress-fill progress-fill--warning" id="battery-progress-fill" style="width: 16%;"></div>
+              </div>
+
+              <p class="helper-text" id="battery-recommendation">
+                Con este nivel de carga podrías quedarte sin energía en ruta. Un intercambio en gabinete VOLTGO toma menos de 90 segundos.
+              </p>
+
+              <div class="card-actions">
+                <button type="button" class="btn btn--primary btn--lg btn--block" id="btn-go-stations">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg>
+                  <span>Buscar estación cercana</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta secundaria: Acceso rápido a estación cercana -->
+            <article class="card nearest-card" aria-labelledby="nearest-card-title">
+              <div class="card-head">
+                <h2 id="nearest-card-title" class="card-title">Acceso rápido a estación cercana</h2>
+                <span class="badge badge--success" id="nearest-station-badge">4 cargados</span>
+              </div>
+
+              <div id="nearest-station-summary" class="nearest-summary">
+                <!-- Renderizado por app.js -->
+              </div>
+
+              <div class="card-actions card-actions--stack">
+                <button type="button" class="btn btn--secondary btn--block" id="btn-quick-nearest">
+                  <span>Ver ficha de estación cercana</span>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </button>
+              </div>
+
+              <div class="demo-bar" aria-label="Controles de simulación">
+                <p class="demo-bar-text">Modo demostración (datos simulados)</p>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-simulate-low-battery">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+                  <span>Reiniciar a batería baja (16 %)</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PANTALLA 2: MAPA / ESTACIONES -->
+        <section id="view-estaciones" class="app-view" aria-labelledby="heading-estaciones" hidden>
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">App Móvil · Conductor</p>
+              <h1 id="heading-estaciones" class="view-title">Mapa / Estaciones</h1>
+            </div>
+            <span class="status-pill status-pill--neutral" id="stations-count-pill">4 estaciones en Lima</span>
+          </div>
+
+          <!-- Búsqueda y filtro de módulos disponibles -->
+          <div class="card filter-card">
+            <div class="search-field">
+              <label for="station-search" class="field-label">Búsqueda de estaciones cercanas</label>
+              <div class="input-with-icon">
+                <svg class="icon input-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                <input
+                  id="station-search"
+                  class="text-input text-input--icon"
+                  type="search"
+                  placeholder="Busca por comercio o distrito (ej. Miraflores, Surquillo)"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filtro de módulos disponibles">
+              <button type="button" class="chip is-active" data-station-filter="all" aria-pressed="true">
+                Todas las estaciones
+              </button>
+              <button type="button" class="chip" data-station-filter="available" aria-pressed="false">
+                Con módulos disponibles
+              </button>
+              <button type="button" class="chip" data-station-filter="nearby" aria-pressed="false">
+                Menos de 1 km
+              </button>
+            </div>
+          </div>
+
+          <div class="stations-layout">
+            <!-- Columna izquierda: Mapa interactivo y lista -->
+            <div class="stations-column">
+              <section class="card map-card" aria-label="Mapa esquemático de estaciones en Lima">
+                <div class="map-canvas">
+                  <img src="./img/mapa-lima.svg" alt="" class="map-bg">
+                  <div id="map-pins-layer" class="map-pins-layer">
+                    <!-- Pines accesibles renderizados por app.js -->
+                  </div>
+                </div>
+                <p class="map-legend">
+                  <span class="legend-item"><span class="dot dot--success" aria-hidden="true"></span>Con módulos cargados</span>
+                  <span class="legend-item"><span class="dot dot--error" aria-hidden="true"></span>Sin módulos disponibles</span>
+                </p>
+              </section>
+
+              <div id="station-list" class="station-list" aria-live="polite">
+                <!-- Tarjetas de estaciones renderizadas por app.js -->
+              </div>
+            </div>
+
+            <!-- Columna derecha: Ficha de estación -->
+            <aside class="station-detail-column" aria-labelledby="station-detail-heading">
+              <div class="card card--elevated station-detail-card" id="station-detail-panel">
+                <!-- Ficha de estación renderizada por app.js -->
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- PANTALLA 3: RESERVA / INTERCAMBIO -->
+        <section id="view-reserva" class="app-view" aria-labelledby="heading-reserva" hidden>
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">App Móvil · Conductor</p>
+              <h1 id="heading-reserva" class="view-title">Reserva / Intercambio</h1>
+            </div>
+            <div class="dual-badges" id="reservation-state-badges">
+              <!-- Badges independientes: Estado de reserva y Estado de intercambio -->
+            </div>
+          </div>
+
+          <div id="reservation-content">
+            <!-- Sub-estados: Sin reserva, Reserva activa con QR/código y temporizador, Vencida o Confirmada -->
+          </div>
+        </section>
+
+        <!-- PANTALLA 4: HISTORIAL / SUSCRIPCIÓN -->
+        <section id="view-historial" class="app-view" aria-labelledby="heading-historial" hidden>
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">App Móvil · Conductor</p>
+              <h1 id="heading-historial" class="view-title">Historial / Suscripción</h1>
+            </div>
+            <span class="badge badge--success">Plan activo</span>
+          </div>
+
+          <div class="grid-two-col">
+            <!-- Plan activo y saldo -->
+            <article class="card card--elevated" aria-labelledby="plan-heading">
+              <div class="card-head">
+                <h2 id="plan-heading" class="card-title">Plan activo y saldo</h2>
+                <svg class="icon icon--primary" aria-hidden="true"><use href="#icon-shield"></use></svg>
+              </div>
+
+              <div class="plan-summary">
+                <p class="plan-name">Plan Reparto Ilimitado</p>
+                <p class="helper-text">Renovación mensual: 30 de diciembre de 2026 · Intercambios incluidos sin recargo.</p>
+              </div>
+
+              <dl class="stats-pair">
+                <div class="stat-box">
+                  <dt class="stat-label">Saldo disponible</dt>
+                  <dd class="stat-value">S/ 15.00</dd>
+                </div>
+                <div class="stat-box">
+                  <dt class="stat-label">Intercambios del mes</dt>
+                  <dd class="stat-value" id="driver-month-swaps">18</dd>
+                </div>
+              </dl>
+            </article>
+
+            <!-- Soporte / Ayuda -->
+            <article class="card" aria-labelledby="support-heading">
+              <div class="card-head">
+                <h2 id="support-heading" class="card-title">Soporte / Ayuda</h2>
+                <svg class="icon icon--primary" aria-hidden="true"><use href="#icon-help"></use></svg>
+              </div>
+
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>¿Cuánto dura mi reserva de batería?</summary>
+                  <p>Cada reserva bloquea un módulo cargado durante 15 minutos. Si vence el tiempo, el módulo se libera automáticamente y puedes elegir otra estación.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>¿Qué hago si la ranura del gabinete no abre?</summary>
+                  <p>Verifica que el código ingresado coincida con tu reserva activa. Si persiste el fallo, solicita asistencia inmediata para reasignarte otro módulo.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>¿Por qué el intercambio toma menos de 90 segundos?</summary>
+                  <p>Al validar el código QR, el gabinete abre una ranura vacía para tu batería descargada y libera de inmediato el módulo cargado al 100 %.</p>
+                </details>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="btn btn--secondary btn--block" id="btn-driver-support">
+                  <span>Solicitar asistencia en ruta (simulado)</span>
+                </button>
+                <p id="driver-support-feedback" class="inline-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Historial de intercambios -->
+          <section class="card history-card" aria-labelledby="history-list-heading">
+            <div class="card-head">
+              <h2 id="history-list-heading" class="card-title">Historial de intercambios</h2>
+              <span class="helper-text" id="history-total-label">3 registros recientes</span>
+            </div>
+            <ul id="swap-history-list" class="history-list">
+              <!-- Renderizado por app.js -->
+            </ul>
+          </section>
+        </section>
+      </div>
+
+      <!-- =========================================================
+           PORTAL 2: COMERCIO ALIADO (IA WEB – PANEL DE GESTIÓN)
+           ========================================================= -->
+      <div id="portal-comercio" class="portal-container" hidden>
+        <div class="merchant-context-bar">
+          <div>
+            <p class="eyebrow">Plataforma Web · Comercio Aliado</p>
+            <p class="merchant-name">Bodega San Martín · Av. José Pardo 412, Miraflores · Gabinete VG-M01</p>
+          </div>
+          <span class="badge badge--success">Gabinete en línea</span>
+        </div>
+
+        <!-- COMERCIO VISTA 1: DASHBOARD -->
+        <section id="view-comercio-dashboard" class="app-view" aria-labelledby="heading-comercio-dashboard">
+          <div class="view-header">
+            <h1 id="heading-comercio-dashboard" class="view-title">Dashboard</h1>
+            <span class="status-pill status-pill--neutral">Sincronizado con App Conductor</span>
+          </div>
+
+          <div id="merchant-kpi-grid" class="kpi-grid">
+            <!-- Resumen de gabinetes e intercambios del día -->
+          </div>
+
+          <div class="grid-two-col">
+            <article class="card" aria-labelledby="merchant-alerts-heading">
+              <div class="card-head">
+                <h2 id="merchant-alerts-heading" class="card-title">Alertas activas</h2>
+                <span class="badge badge--warning" id="merchant-alerts-count">1 alerta</span>
+              </div>
+              <ul id="merchant-alerts-list" class="simple-list">
+                <!-- Renderizado por app.js -->
+              </ul>
+            </article>
+
+            <article class="card" aria-labelledby="merchant-activity-heading">
+              <div class="card-head">
+                <h2 id="merchant-activity-heading" class="card-title">Intercambios del día</h2>
+                <button type="button" class="btn btn--ghost btn--sm" data-goto-comercio="comercio-modulos">Ver módulos</button>
+              </div>
+              <ul id="merchant-today-swaps" class="simple-list">
+                <!-- Renderizado por app.js -->
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- COMERCIO VISTA 2: ESTADO DE MÓDULOS -->
+        <section id="view-comercio-modulos" class="app-view" aria-labelledby="heading-comercio-modulos" hidden>
+          <div class="view-header">
+            <h1 id="heading-comercio-modulos" class="view-title">Estado de Módulos</h1>
+            <span class="status-pill status-pill--neutral">8 ranuras · Gabinete VG-M01</span>
+          </div>
+
+          <div class="card filter-card">
+            <div class="filter-group" role="group" aria-label="Filtrar módulos por estado">
+              <button type="button" class="chip is-active" data-module-filter="all" aria-pressed="true">Todos</button>
+              <button type="button" class="chip" data-module-filter="cargado" aria-pressed="false">Módulos cargados</button>
+              <button type="button" class="chip" data-module-filter="en_carga" aria-pressed="false">Módulos en carga</button>
+              <button type="button" class="chip" data-module-filter="reservado" aria-pressed="false">Reservados</button>
+              <button type="button" class="chip" data-module-filter="falla_tecnica" aria-pressed="false">Con falla técnica</button>
+            </div>
+          </div>
+
+          <div id="merchant-modules-grid" class="modules-grid">
+            <!-- Renderizado por app.js -->
+          </div>
+        </section>
+
+        <!-- COMERCIO VISTA 3: INCIDENCIAS / SOPORTE -->
+        <section id="view-comercio-incidencias" class="app-view" aria-labelledby="heading-comercio-incidencias" hidden>
+          <div class="view-header">
+            <h1 id="heading-comercio-incidencias" class="view-title">Incidencias / Soporte</h1>
+            <span class="status-pill status-pill--neutral">Atención técnica 24/7</span>
+          </div>
+
+          <div class="grid-two-col">
+            <article class="card card--elevated" aria-labelledby="report-form-heading">
+              <h2 id="report-form-heading" class="card-title">Reportar falla del gabinete</h2>
+              <form id="incident-form" class="stacked-form" novalidate>
+                <div class="form-field">
+                  <label for="incident-module" class="field-label">Módulo o ranura afectada</label>
+                  <select id="incident-module" class="text-input" aria-describedby="incident-module-error">
+                    <option value="">Selecciona una ranura</option>
+                    <option value="MOD-01">Ranura 1 – MOD-01</option>
+                    <option value="MOD-02">Ranura 2 – MOD-02</option>
+                    <option value="MOD-03">Ranura 3 – MOD-03</option>
+                    <option value="MOD-04">Ranura 4 – MOD-04</option>
+                    <option value="MOD-05">Ranura 5 – MOD-05</option>
+                    <option value="MOD-06">Ranura 6 – MOD-06</option>
+                    <option value="MOD-07">Ranura 7 – MOD-07</option>
+                    <option value="MOD-08">Ranura 8 – MOD-08</option>
+                  </select>
+                  <p id="incident-module-error" class="field-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="incident-type" class="field-label">Tipo de falla técnica</label>
+                  <select id="incident-type" class="text-input" aria-describedby="incident-type-error">
+                    <option value="">Selecciona un tipo de falla</option>
+                    <option value="Traba de compuerta">Compuerta bloqueada</option>
+                    <option value="Error de lectura QR">Error en lector QR del gabinete</option>
+                    <option value="Sobrecalentamiento">Alerta térmica en ranura</option>
+                    <option value="Carga detenida">Módulo no inicia carga</option>
+                  </select>
+                  <p id="incident-type-error" class="field-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="incident-detail" class="field-label">Descripción breve de la incidencia</label>
+                  <textarea id="incident-detail" class="text-input text-area" rows="3" placeholder="Ej. La compuerta de la ranura 6 no liberó el módulo tras validar el código." aria-describedby="incident-detail-error"></textarea>
+                  <p id="incident-detail-error" class="field-error" role="alert"></p>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--block">
+                  <span>Enviar reporte de falla</span>
+                </button>
+                <p id="incident-form-status" class="inline-feedback" role="status" aria-live="polite"></p>
+              </form>
+            </article>
+
+            <article class="card" aria-labelledby="incident-history-heading">
+              <div class="card-head">
+                <h2 id="incident-history-heading" class="card-title">Historial de reportes</h2>
+                <span class="helper-text" id="incident-count-label">1 reporte</span>
+              </div>
+              <ul id="incident-history-list" class="simple-list">
+                <!-- Renderizado por app.js -->
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- COMERCIO VISTA 4: COMISIONES / CUENTA -->
+        <section id="view-comercio-comisiones" class="app-view" aria-labelledby="heading-comercio-comisiones" hidden>
+          <div class="view-header">
+            <h1 id="heading-comercio-comisiones" class="view-title">Comisiones / Cuenta</h1>
+            <span class="badge badge--success">Cuenta verificada</span>
+          </div>
+
+          <div class="grid-two-col">
+            <article class="card card--elevated" aria-labelledby="commissions-month-heading">
+              <h2 id="commissions-month-heading" class="card-title">Comisiones del mes</h2>
+              <p class="metric-giant" id="merchant-month-commission">S/ 427.50</p>
+              <p class="helper-text" id="merchant-commission-formula">
+                171 intercambios completados x S/ 2.50 de comisión por intercambio.
+              </p>
+              <dl class="stats-pair">
+                <div class="stat-box">
+                  <dt class="stat-label">Próximo abono</dt>
+                  <dd class="stat-value">31 Dic 2026</dd>
+                </div>
+                <div class="stat-box">
+                  <dt class="stat-label">Tráfico atraído</dt>
+                  <dd class="stat-value" id="merchant-drivers-month">171 visitas</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card" aria-labelledby="merchant-account-heading">
+              <h2 id="merchant-account-heading" class="card-title">Datos del comercio</h2>
+              <dl class="info-list">
+                <div class="info-row">
+                  <dt>Razón social</dt>
+                  <dd>Bodega San Martín E.I.R.L.</dd>
+                </div>
+                <div class="info-row">
+                  <dt>RUC (simulado)</dt>
+                  <dd>20604589123</dd>
+                </div>
+                <div class="info-row">
+                  <dt>Dirección</dt>
+                  <dd>Av. José Pardo 412, Miraflores, Lima</dd>
+                </div>
+                <div class="info-row">
+                  <dt>Cuenta de abono</dt>
+                  <dd>CCI terminado en 4829 (BCP Soles)</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+
+          <section class="card history-card" aria-labelledby="payments-history-heading">
+            <h2 id="payments-history-heading" class="card-title">Historial de pagos</h2>
+            <ul class="history-list">
+              <li class="history-item">
+                <div>
+                  <p class="history-title">Liquidación noviembre 2026</p>
+                  <p class="helper-text">164 intercambios · Abonado el 01/12/2026</p>
+                </div>
+                <div class="history-meta">
+                  <span class="history-amount">S/ 410.00</span>
+                  <span class="badge badge--success">Pagado</span>
+                </div>
+              </li>
+              <li class="history-item">
+                <div>
+                  <p class="history-title">Liquidación octubre 2026</p>
+                  <p class="helper-text">148 intercambios · Abonado el 01/11/2026</p>
+                </div>
+                <div class="history-meta">
+                  <span class="history-amount">S/ 370.00</span>
+                  <span class="badge badge--success">Pagado</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>VOLTGO</strong> · Prototipo funcional Fase 2 (Examen Final EB1 – HCI for UX Design).</p>
+      <p class="footer-note">Aviso de alcance: los niveles de batería, estaciones en Lima, reservas, códigos QR, incidencias y comisiones son datos simulados con fines académicos.</p>
+    </div>
+  </footer>
+
+  <!-- Navegación inferior móvil (<= 767px) -->
+  <nav class="bottom-nav" aria-label="Navegación móvil" id="bottom-nav">
+    <!-- Renderizado dinámicamente según portal activo -->
+  </nav>
+</body>
+</html>
